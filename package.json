@@ -31,7 +31,7 @@
   "private": true,
   "dependencies": {
     "axe-core": "^4.14.1",
-    "cheerio": "^1.0.0",
+    "cheerio": "^1.2.0",
     "nodemailer": "^10.6.5"
   },
   "engines": {
