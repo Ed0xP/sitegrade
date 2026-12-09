@@ -131,7 +131,7 @@ For sites you own, Search Console gives you real clicks, impressions and positio
 - 27 automated tests run on every push (Node 20, 22 and 24): unit tests, a full audit and crawl of a local test site, and server tests covering admin access and the private-network block.
 - The interface was checked in a real browser in dark and light mode and at phone width.
 - **The connections to outside services (Search Console, SerpApi, Open PageRank, Bing, Gemini, Perplexity, DataForSEO, IndexNow, Common Crawl) were developed against stand-ins that imitate each service, not against the live services.** If one fails on first use, the app shows the provider's error message. Please [open an issue](https://github.com/Ed0xP/sitegrade/issues) with it.
-- The Docker images are built by CI but had not been run before the first release.
+- CI builds the standard Docker image on every push and checks that it starts and answers. The Chrome image (`Dockerfile.chrome`) is not built by CI and has not been run.
 
 ## Security
 
