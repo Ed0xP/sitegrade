@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteGrade — SEO toolkit</title>
+<meta name="description" content="Self-hosted SEO toolkit: page audits, site crawls, keyword research, rank tracking, backlinks, content gaps and monitoring.">
+<script>try{if(localStorage.getItem('sg-theme')==='light'||new URLSearchParams(location.search).get('pdf')==='1')document.documentElement.classList.remove('dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+<aside class="sidebar" data-side="left" aria-hidden="false" id="side">
+  <nav aria-label="Main navigation">
+    <header><a class="brand" href="#audit"><img id="brandLogo" alt="" hidden><svg id="brandMark" width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="4"/><path d="M15 3a12 12 0 0 1 11.4 15.7" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round"/></svg><span id="brandName">SiteGrade</span></a></header>
+    <section class="scrollbar" id="tabs"><div role="group" aria-labelledby="ng0"><h3 id="ng0">Audit</h3><ul><li><a href="#audit"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <circle cx="12" cy="12" r="3" /> <path d="m16 16-1.9-1.9" /> </svg><span>Page audit</span></a></li><li><a href="#crawl"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10.586 5.414-5.172 5.172" /> <path d="m18.586 13.414-5.172 5.172" /> <path d="M6 12h12" /> <circle cx="12" cy="20" r="2" /> <circle cx="12" cy="4" r="2" /> <circle cx="20" cy="12" r="2" /> <circle cx="4" cy="12" r="2" /> </svg><span>Site crawl</span></a></li><li><a href="#bulk"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg><span>Bulk audit</span></a></li><li><a href="#compare"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="5" cy="6" r="3" /> <path d="M12 6h5a2 2 0 0 1 2 2v7" /> <path d="m15 9-3-3 3-3" /> <circle cx="19" cy="18" r="3" /> <path d="M12 18H7a2 2 0 0 1-2-2V9" /> <path d="m9 15 3 3-3 3" /> </svg><span>Compare</span></a></li></ul></div><div role="group" aria-labelledby="ng1"><h3 id="ng1">Research</h3><ul><li><a href="#keywords"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 5H3" /> <path d="M10 12H3" /> <path d="M10 19H3" /> <circle cx="17" cy="15" r="3" /> <path d="m21 19-1.9-1.9" /> </svg><span>Keywords</span></a></li><li><a href="#rank"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /> </svg><span>Rankings</span></a></li><li><a href="#backlinks"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 17H7A5 5 0 0 1 7 7h2" /> <path d="M15 7h2a5 5 0 1 1 0 10h-2" /> <line x1="8" x2="16" y1="12" y2="12" /> </svg><span>Backlinks</span></a></li><li><a href="#content"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M9 10h6" /> <path d="M12 13V7" /> <path d="M9 17h6" /> </svg><span>Content gap</span></a></li><li><a href="#aivis"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg><span>AI visibility</span></a></li><li><a href="#insights"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /> </svg><span>Search insights</span></a></li></ul></div><div role="group" aria-labelledby="ng2"><h3 id="ng2">Technical</h3><ul><li><a href="#index"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> </svg><span>Index status</span></a></li><li><a href="#fixes"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /> </svg><span>Fix generators</span></a></li><li><a href="#logs"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg><span>Log files</span></a></li></ul></div><div role="group" aria-labelledby="ng3"><h3 id="ng3">Manage</h3><ul><li><a href="#monitor"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /> </svg><span>Monitoring</span></a></li><li><a href="#clients"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg><span>Clients</span></a></li><li><a href="#leads"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /> </svg><span>Leads</span></a></li><li><a href="#settings"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /> </svg><span>Settings</span></a></li></ul></div></section>
+    <footer><span>Press <kbd class="kbd">/</kbd> to search</span><button class="btn" data-variant="ghost" data-size="icon-sm" id="themeBtn" data-keep-mobile-sidebar-open aria-label="Switch between dark and light" title="Switch between dark and light"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /> <path d="M16 12a4 4 0 0 0-4-4" /> <path d="m19 5-1.256 1.256" /> <path d="M20 12h2" /> </svg></button></footer>
+  </nav>
+</aside>
+
+<main>
+<div class="topbar"><button class="btn" data-variant="outline" data-size="icon" aria-label="Open menu" aria-controls="side" onclick="document.getElementById('side').toggle()"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M9 3v18" /> </svg></button><b id="topTitle">SiteGrade</b></div>
+
+<section id="v-audit">
+  <div class="wrap"><header class="page-h"><h1>Page audit</h1><p>Score one page out of 100 across up to 90 checks and get a prioritised fix list.</p></header></div>
+  <div class="sub"><div class="wrap"><form id="form" autocomplete="off">
+    <div class="row"><input class="grow" id="url" type="text" inputmode="url" aria-label="Website address" placeholder="yourbusiness.co.uk/page" required><button class="btn" id="go" type="submit">Scan page</button></div>
+    <div class="row opts"><input id="kw" type="text" aria-label="Target keyword" placeholder="Target keyword (optional)" maxlength="80" style="flex:0 1 250px"><label class="ck"><input type="checkbox" id="optLocal"> Local business</label><label class="ck" id="optRenderWrap" hidden><input type="checkbox" id="optRender"> Render with Chrome</label></div>
+    <div class="chips" id="recent"></div>
+  </form></div></div>
+  <div id="empty" class="band"><div class="wrap intro">
+    <div>
+      <h1>See how search engines grade your website.</h1>
+      <p class="muted">Scan a page for a score out of 100 and a prioritised fix list, crawl a whole site for site-wide problems, compare against competitors, and monitor scores over time.</p>
+    </div>
+    <div class="panel what">
+      <div><b>On-page SEO</b><span class="muted">Titles, descriptions, headings, content, keywords, readability, alt text, broken links and images</span></div>
+      <div><b>Target keyword</b><span class="muted">Is your keyword in the title, H1, URL, opening text, subheadings and alt text?</span></div>
+      <div><b>Technical SEO</b><span class="muted">HTTPS, redirects, robots.txt, sitemap, structured data quality, technology</span></div>
+      <div><b>Performance</b><span class="muted">Response time, image sizes, caching, third parties, HTTP/2, optional Core Web Vitals</span></div>
+      <div><b>AI search readiness</b><span class="muted">Can ChatGPT, Perplexity and Claude read and cite the page?</span></div>
+      <div><b>Local SEO</b><span class="muted">LocalBusiness schema, name, address and phone, map, opening hours</span></div>
+      <div><b>Mobile, social, security</b><span class="muted">Viewport, labels, share previews, SSL certificate, security headers, email records</span></div>
+    </div>
+  </div></div>
+
+  <div id="loading" class="state" hidden><div class="wrap"><div class="spin"></div><h2 style="font-size:24px">Scanning <span id="ldUrl"></span></h2><p class="muted">Loading the page, robots.txt and sitemap, measuring images and testing links · <span id="ldTime">0</span>s</p></div></div>
+  <div id="error" class="state" hidden><div class="wrap"><div class="panel err"><h2 style="font-size:22px;margin-bottom:6px">That scan didn’t work</h2><p id="errMsg" style="margin:0"></p></div></div></div>
+
+  <div id="report" hidden>
+    <div class="band"><div class="wrap">
+      <div class="cover"><div><h1>SEO audit report</h1><div id="covSite"></div><div class="muted" id="covDate"></div></div><div style="text-align:right"><img id="covLogo" alt="" hidden><div style="font-weight:600;font-size:18px" id="covBrand"></div><div class="muted small" id="covContact"></div></div></div>
+      <div class="readout">
+        <div class="panel dial">
+          <div class="gauge"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="var(--panel2)" stroke-width="16"/><circle id="arc" class="arc" cx="100" cy="100" r="84" fill="none" stroke-width="16" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="527.8"/></svg><div class="num"><b id="score">0</b><span id="grade">–</span></div></div>
+          <div class="site"><h2 id="siteHost"></h2><div class="small muted" id="siteUrl"></div><div class="small muted" id="siteOpts"></div></div>
+          <div class="facts" id="facts"></div>
+          <div class="acts"><button class="btn" data-variant="outline" id="rescan">Rescan</button><button class="btn" data-variant="outline" id="pdf">Download PDF</button><button class="btn" data-variant="outline" id="dl">Download JSON</button><button class="btn" data-variant="outline" id="watch" hidden>Monitor this page</button><a class="btn" data-variant="outline" id="toCrawl" href="#crawl">Crawl whole site</a></div>
+        </div>
+        <div class="strips" id="strips"></div>
+      </div>
+    </div></div>
+
+    <div class="band"><div class="wrap"><div class="sec-h"><h2>Fix these first</h2><span class="muted small" id="fixCount"></span></div><div class="panel" id="fixes"></div><div style="margin-top:10px"><button class="btn" data-variant="outline" id="moreFixes" hidden>Show all</button></div></div></div>
+
+    <div class="band" id="shotsBand" hidden><div class="wrap"><div class="panel pad"><h3 style="margin-bottom:12px">How the page renders</h3><div class="shots" id="shots"></div></div></div></div>
+
+    <div class="band"><div class="wrap grid2">
+      <div class="panel pad"><h3 style="margin-bottom:12px">Google search preview</h3><div class="serp" id="serp"></div><p class="small muted" style="margin:10px 0 0">Approximate. Google may rewrite titles and snippets.</p></div>
+      <div class="panel pad"><h3 style="margin-bottom:12px">Social share preview</h3><div class="og" id="ogCard"></div></div>
+    </div></div>
+
+    <div class="band noprint" id="histBand" hidden><div class="wrap"><div class="panel pad"><div class="sec-h" style="margin-bottom:6px"><h3>Score history for this page</h3><span class="muted small" id="histNote"></span></div><div class="fig" id="histFig"><svg role="img" aria-label="Score over time"></svg></div></div></div></div>
+
+    <div class="band noprint"><div class="wrap"><div class="panel pad">
+      <div class="row" style="justify-content:space-between"><div><h3 style="font-size:22px">Core Web Vitals</h3><p class="muted small" style="margin:4px 0 0">A full Lighthouse test from Google PageSpeed Insights, with real-user data where Google has it. Takes 20–60 seconds.</p></div><div class="row"><button class="btn" data-variant="outline" data-lh="mobile" hidden>Run locally: mobile</button><button class="btn" data-variant="outline" data-lh="desktop" hidden>Run locally: desktop</button><button class="btn" data-variant="outline" data-psi="mobile">Test mobile</button><button class="btn" data-variant="outline" data-psi="desktop">Test desktop</button></div></div>
+      <div id="psi"></div>
+    </div></div></div>
+
+    <div class="band noprint" id="gscBand" hidden><div class="wrap"><div class="panel pad">
+      <div class="row" style="justify-content:space-between"><div><h3 style="font-size:22px">Google Search Console</h3><p class="muted small" style="margin:4px 0 0">Real clicks, impressions and positions for this site over the last 28 days.</p></div><button class="btn" data-variant="outline" id="gscGo">Load search data</button></div>
+      <div id="gsc"></div>
+    </div></div></div>
+
+    <div class="band"><div class="wrap" id="cats"></div></div>
+    <footer class="wrap small muted foot"><span id="brandFooter"></span> Scores use this tool’s own weighting and are a guide, not a ranking guarantee. Scanned <span id="when"></span>.</footer>
+  </div>
+
+</section>
+
+<section id="v-crawl" hidden>
+  <div class="wrap"><header class="page-h"><h1>Site crawl</h1><p>Follow every internal link and the sitemap, then report site-wide problems.</p></header></div>
+  <div class="sub"><div class="wrap"><form id="crawlForm" autocomplete="off"><div class="row"><input class="grow" id="crawlUrl" type="text" inputmode="url" aria-label="Website to crawl" placeholder="yourbusiness.co.uk" required><select id="crawlMax" aria-label="Maximum pages"></select><button class="btn" type="submit" id="crawlGo">Crawl site</button></div><label class="ck opts" id="crawlRenderWrap" hidden><input type="checkbox" id="crawlRender"> Render every page with Chrome (for JavaScript-built sites; slower)</label></form></div></div>
+  <div class="band"><div class="wrap" id="crawlOut"><div class="panel pad"><div id="crawlSaved"></div><p class="muted" style="max-width:74ch;margin:0">The crawler reports broken links, duplicate titles and content, orphan pages, thin pages, redirect chains, pages missing from the sitemap and more. It obeys robots.txt and fetches about four pages a second.</p></div></div></div>
+</section>
+
+<section id="v-bulk" hidden>
+  <div class="wrap"><header class="page-h"><h1>Bulk audit</h1><p>Audit a list of pages in one go and compare their scores.</p></header></div>
+  <div class="sub"><div class="wrap"><form id="bulkForm" autocomplete="off"><textarea id="bulkUrls" aria-label="Pages to audit" rows="5" placeholder="One web address per line" required></textarea><div class="row"><input id="bulkKw" type="text" aria-label="Target keyword" placeholder="Target keyword for all pages (optional)" maxlength="80" style="flex:0 1 320px"><button class="btn" id="bulkGo">Audit all</button></div></form></div></div>
+  <div class="band"><div class="wrap" id="bulkOut"></div></div>
+</section>
+
+<section id="v-compare" hidden>
+  <div class="wrap"><header class="page-h"><h1>Compare</h1><p>Scan two or three pages side by side and see which checks competitors pass that you fail.</p></header></div>
+  <div class="sub"><div class="wrap"><form id="cmpForm" autocomplete="off">
+    <div class="row"><input class="grow" id="cmp0" type="text" aria-label="Your site" placeholder="Your page" required><input class="grow" id="cmp1" type="text" aria-label="Competitor 1" placeholder="Competitor" required><input class="grow" id="cmp2" type="text" aria-label="Competitor 2" placeholder="Second competitor (optional)"></div>
+    <div class="row"><input id="cmpKw" type="text" aria-label="Target keyword" placeholder="Target keyword (optional)" maxlength="80" style="flex:0 1 250px"><button class="btn" type="submit" id="cmpGo">Compare</button></div>
+  </form></div></div>
+  <div class="band"><div class="wrap" id="cmpOut"></div></div>
+</section>
+
+<section id="v-keywords" hidden>
+  <div class="wrap"><header class="page-h"><h1>Keywords</h1><p>Pull every autocomplete suggestion for a seed keyword, mixed with the searches you already appear for.</p></header></div>
+  <div class="sub"><div class="wrap"><form id="kwForm" autocomplete="off"><div class="row"><input class="grow" id="kwSeed" type="text" aria-label="Seed keyword" placeholder="Seed keyword, e.g. oak dining table" required maxlength="80"><input id="kwSite" type="text" aria-label="Your site (optional)" placeholder="Your site (optional)" style="flex:0 1 220px"><select id="kwGl" aria-label="Country"></select><button class="btn" id="kwGo">Find keywords</button></div></form></div></div>
+  <div class="band"><div class="wrap" id="kwOut"></div></div>
+</section>
+
+<section id="v-rank" hidden><div class="wrap"><header class="page-h"><h1>Rankings</h1><p>Track keyword positions over time from Search Console and live Google results.</p></header></div><div class="band" style="padding-top:0"><div class="wrap" id="rankOut"></div></div></section>
+
+<section id="v-backlinks" hidden>
+  <div class="wrap"><header class="page-h"><h1>Backlinks</h1><p>Authority scores, the sites that link to a domain, and the sites that link to competitors but not to you.</p></header></div>
+  <div class="sub"><div class="wrap"><form id="blForm" autocomplete="off"><div class="row"><input class="grow" id="bl0" type="text" aria-label="Your domain" placeholder="Your domain" required><input class="grow" id="bl1" type="text" aria-label="Competitor" placeholder="Competitor (optional)"><input class="grow" id="bl2" type="text" aria-label="Second competitor" placeholder="Second competitor (optional)"><button class="btn" id="blGo">Check links</button></div></form></div></div>
+  <div class="band"><div class="wrap" id="blOut"></div></div>
+</section>
+
+<section id="v-content" hidden>
+  <div class="wrap"><header class="page-h"><h1>Content gap</h1><p>Compare your page with the pages that outrank it and list the topics they cover that you do not.</p></header></div>
+  <div class="sub"><div class="wrap"><form id="cgForm" autocomplete="off">
+    <div class="row"><input class="grow" id="cgUrl" type="text" aria-label="Your page" placeholder="Your page URL" required><input id="cgKw" type="text" aria-label="Target keyword" placeholder="Target keyword" maxlength="90" style="flex:0 1 260px"><button class="btn" id="cgGo">Find gaps</button></div>
+    <textarea id="cgComp" aria-label="Competing pages" rows="3" placeholder="Competing pages, one URL per line"></textarea>
+  </form></div></div>
+  <div class="band"><div class="wrap" id="cgOut"></div></div>
+</section>
+
+<section id="v-aivis" hidden><div class="wrap"><header class="page-h"><h1>AI visibility</h1><p>Ask AI assistants the questions your customers ask and track whether they name or cite your business.</p></header></div><div class="band" style="padding-top:0"><div class="wrap" id="avOut"></div></div></section>
+<section id="v-clients" hidden><div class="wrap"><header class="page-h"><h1>Clients</h1><p>Group a client’s pages, give them a private live dashboard link, and email them a report on a schedule.</p></header></div><div class="band" style="padding-top:0"><div class="wrap" id="clOut"></div></div></section>
+
+<section id="v-insights" hidden>
+  <div class="wrap"><header class="page-h"><h1>Search insights</h1><p>Opportunities in your Search Console data: quick wins, pages competing with each other, weak click-through and pages losing traffic.</p></header></div>
+  <div class="sub"><div class="wrap"><form id="insForm" autocomplete="off"><div class="row"><input class="grow" id="insSite" type="text" aria-label="Your site" placeholder="yourbusiness.co.uk" required><button class="btn" id="insGo">Analyse</button></div></form></div></div>
+  <div class="band"><div class="wrap" id="insOut"></div></div>
+</section>
+
+<section id="v-index" hidden>
+  <div class="wrap"><header class="page-h"><h1>Index status</h1><p>Ask Google whether each page is actually in its index, and tell Bing about new or changed pages straight away.</p></header></div>
+  <div class="sub"><div class="wrap"><form id="ixForm" autocomplete="off">
+    <div class="row"><input class="grow" id="ixSite" type="text" aria-label="Your site" placeholder="yourbusiness.co.uk" required><select id="ixMax" aria-label="How many pages"><option value="50">First 50 pages</option><option value="100" selected>First 100 pages</option><option value="250">First 250 pages</option><option value="500">First 500 pages</option></select><button class="btn" id="ixGo">Check index status</button></div>
+    <textarea id="ixUrls" aria-label="URLs to check" rows="2" placeholder="Optional: paste specific URLs, one per line. Leave empty to use the sitemap."></textarea>
+  </form></div></div>
+  <div class="band"><div class="wrap" id="ixOut"></div></div>
+</section>
+
+<section id="v-fixes" hidden><div class="wrap"><header class="page-h"><h1>Fix generators</h1><p>Ready-to-paste code for the most common audit problems.</p></header></div><div class="band" style="padding-top:0"><div class="wrap" id="fxOut"></div></div></section>
+<section id="v-logs" hidden><div class="wrap"><header class="page-h"><h1>Log files</h1><p>See exactly what Googlebot, Bing and AI crawlers fetch from your server. The file stays on your computer.</p></header></div><div class="band" style="padding-top:0"><div class="wrap" id="logOut"></div></div></section>
+<section id="v-monitor" hidden><div class="wrap"><header class="page-h"><h1>Monitoring</h1><p>Scheduled re-scans, score history and alerts when something breaks.</p></header></div><div class="band" style="padding-top:0"><div class="wrap" id="monOut"></div></div></section>
+<section id="v-leads" hidden><div class="wrap"><header class="page-h"><h1>Leads</h1><p>An audit form for your own website that collects enquiries.</p></header></div><div class="band" style="padding-top:0"><div class="wrap" id="leadsOut"></div></div></section>
+<section id="v-settings" hidden><div class="wrap"><header class="page-h"><h1>Settings</h1><p>Branding, data sources and optional features.</p></header></div><div class="band" style="padding-top:0"><div class="wrap" id="setOut"></div></div></section>
+</main>
+
+<script src="/vendor.js"></script>
+<script src="/app.js"></script>
+<script src="/views.js"></script>
+<script src="/research.js"></script>
+<script src="/tools.js"></script>
+<script src="/more.js"></script>
+</body>
+</html>

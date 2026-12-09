@@ -1,0 +1,40 @@
+{
+  "name": "sitegrade",
+  "version": "6.1.0",
+  "description": "Free, self-hosted SEO toolkit: page audits, site crawls, rank tracking, keyword research, backlinks, AI visibility, monitoring and white-label reports.",
+  "keywords": [
+    "seo",
+    "seo-audit",
+    "site-audit",
+    "crawler",
+    "rank-tracker",
+    "keyword-research",
+    "backlinks",
+    "lighthouse",
+    "search-console",
+    "self-hosted"
+  ],
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "sitegrade": "scan-cli.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "scan": "node scan-cli.js",
+    "test": "node --test test/unit.test.js test/scan.test.js test/server.test.js",
+    "setup-render": "node scripts/optional.mjs render && npx playwright install --with-deps chromium",
+    "setup-lighthouse": "node scripts/optional.mjs lighthouse",
+    "build-ui": "cd ui && npm install && npm run build"
+  },
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "axe-core": "^4.14.1",
+    "cheerio": "^1.0.0",
+    "nodemailer": "^10.6.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free SEO audit</title>
+<style>
+:root{color-scheme:light;--brand:#d8200f;--ink:#0b0d0f;--mute:#4d5761;--line:#c9cfd5;--red:#d8200f;--amber:#a66300;--green:#17773f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:transparent}
+.w{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;max-width:560px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-weight:700}
+.head img{max-height:28px;max-width:140px}
+h1{font-size:22px;line-height:1.15;margin:0 0 14px;text-wrap:balance}
+form{display:grid;gap:10px}
+input[type=text],input[type=email]{height:48px;border-radius:10px;border:1px solid var(--line);padding:0 14px;font:inherit;font-size:16px;width:100%}
+button{height:48px;border-radius:10px;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:600;cursor:pointer;padding:0 18px}
+button:disabled{opacity:.55;cursor:progress}
+:focus-visible{outline:3px solid #257de0;outline-offset:2px}
+.muted{color:var(--mute)}.small{font-size:13px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin:4px 0 14px}
+.ring{width:96px;height:96px;border-radius:50%;border:9px solid;display:grid;place-content:center;text-align:center;font-weight:700;font-size:30px;line-height:1}
+.ring span{font-size:13px;font-weight:600}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bar i{display:block;height:8px;border-radius:4px}.bar div{background:#eef1f4;border-radius:4px;overflow:hidden}
+ul{margin:8px 0 14px;padding-left:20px}li{margin:3px 0}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px}label.ck input{margin-top:3px;width:18px;height:18px;flex:none}
+.err{color:var(--red);margin:8px 0 0}
+.spin{width:36px;height:36px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--brand);animation:s .9s linear infinite;margin:10px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+a.btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="w" id="w">
+  <div class="head"><img id="logo" alt="" hidden><span id="brand"></span></div>
+  <div id="step"></div>
+</div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = s => (s >= 80 ? 'var(--green)' : s >= 55 ? 'var(--amber)' : 'var(--red)');
+const step = $('#step'); let cfg = { brandName: '', widgetHeadline: 'Get a free SEO audit of your website', consentText: 'I agree to be contacted about my report.', accent: '#d8200f' };
+const fit = () => { try { parent.postMessage({ sgHeight: document.documentElement.scrollHeight + 4 }, '*'); } catch {} };
+new ResizeObserver(fit).observe(document.body);
+const post = async (path, body) => { const r = await fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined); const d = await r.json().catch(() => ({ error: 'Unreadable response.' })); if (!r.ok || d.error) throw new Error(d.error || 'Something went wrong.'); return d; };
+
+function start(msg) {
+  step.innerHTML = `<h1>${esc(cfg.widgetHeadline)}</h1><form id="f"><input type="text" id="u" inputmode="url" aria-label="Your website address" placeholder="yourwebsite.com" required><button>Check my site</button></form>${msg ? `<p class="err">${esc(msg)}</p>` : ''}<p class="small muted" style="margin:10px 0 0">Takes about 15 seconds. More than 60 checks.</p>`;
+  $('#f').onsubmit = e => { e.preventDefault(); scan($('#u').value.trim()); };
+}
+async function scan(url) {
+  if (!url) return;
+  step.innerHTML = `<div class="spin"></div><p class="muted" style="text-align:center;margin:0">Checking ${esc(url.replace(/^https?:\/\//, ''))}…</p>`;
+  let r; try { r = await post('/api/scan?url=' + encodeURIComponent(url)); } catch (e) { return start(e.message); }
+  const cats = r.categories.filter(c => c.score != null).slice(0, 5);
+  const high = r.recommendations.filter(x => x.priority === 'high');
+  step.innerHTML = `<div class="score"><div class="ring" style="border-color:${col(r.score)}">${r.score}<span>Grade ${esc(r.grade)}</span></div><div><b>${esc(new URL(r.finalUrl).hostname)}</b>${cats.map(c => `<div class="bar"><span>${esc(c.label)}</span><div><i style="width:${c.score}%;background:${col(c.score)}"></i></div><span>${c.score}</span></div>`).join('')}</div></div>
+    <p style="margin:0"><b>We found ${r.recommendations.length} things to improve${high.length ? `, ${high.length} of them high priority` : ''}.</b></p>
+    <ul>${r.recommendations.slice(0, 3).map(x => `<li>${esc(x.title)}</li>`).join('')}${r.recommendations.length > 3 ? `<li class="muted">and ${r.recommendations.length - 3} more…</li>` : ''}</ul>
+    <form id="g"><input type="text" id="n" aria-label="Your name" placeholder="Your name (optional)" maxlength="80" autocomplete="name"><input type="email" id="e" aria-label="Your email" placeholder="Your email" required autocomplete="email">
+      <label class="ck"><input type="checkbox" id="c" required><span>${esc(cfg.consentText)}</span></label><button>Show me the full report</button><p class="err" id="ge" hidden></p></form>`;
+  $('#g').onsubmit = async e => {
+    e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true;
+    try {
+      const d = await post('/api/lead', { email: $('#e').value, name: $('#n').value, url: r.finalUrl, consent: $('#c').checked });
+      step.innerHTML = `<h1>Your full report is ready</h1><p class="muted">It lists every check with step-by-step fixes.</p><a class="btn" id="open" target="_blank" rel="noopener">Open the full report</a><p class="small muted" style="margin:12px 0 0"><a href="#" id="again">Check another site</a></p>`;
+      $('#open').href = new URL(d.report, location.origin).href; $('#again').onclick = ev => { ev.preventDefault(); start(); };
+    } catch (err) { b.disabled = false; const ge = $('#ge'); ge.hidden = false; ge.textContent = err.message; }
+  };
+}
+(async () => {
+  try { cfg = { ...cfg, ...(await post('/api/config')).settings }; } catch {}
+  document.documentElement.style.setProperty('--brand', cfg.accent);
+  $('#brand').textContent = cfg.brandName || '';
+  if (cfg.logo) { $('#logo').src = cfg.logo; $('#logo').hidden = false; $('#logo').style.background = '#0b0d0f'; $('#logo').style.padding = '4px'; $('#logo').style.borderRadius = '4px'; }
+  start();
+})();
+}
+</script>
+</body>
+</html>

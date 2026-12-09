@@ -1,0 +1,36 @@
+# SiteGrade with Docker Compose.
+#
+#   cp .env.example .env        then set ADMIN_TOKEN in .env
+#   docker compose up -d        then open http://localhost:3000
+#
+# Your data (history, leads, settings, saved keys) lives in the "sitegrade-data" volume.
+
+services:
+  sitegrade:
+    build:
+      context: .
+      # For Chrome rendering, PDFs and Lighthouse, change this to Dockerfile.chrome
+      dockerfile: Dockerfile
+    image: sitegrade:local
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT: "3000"
+      HOST: 0.0.0.0
+      DATA_DIR: /app/data
+      # The private tabs need a token inside a container. Compose refuses to start without one.
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN in .env first. See docs/SETUP.md}
+    ports:
+      # Reachable from this computer only. To expose it on your network or a server,
+      # change to "3000:3000" and put it behind HTTPS (docs/DEPLOYMENT.md).
+      - "127.0.0.1:${SITEGRADE_PORT:-3000}:3000"
+    volumes:
+      - sitegrade-data:/app/data
+      # To use a Search Console key that lives outside the volume:
+      # - ./gsc-key.json:/app/data/gsc-key.json:ro
+    # Chrome needs more shared memory than Docker's default when using Dockerfile.chrome:
+    # shm_size: 1gb
+
+volumes:
+  sitegrade-data:

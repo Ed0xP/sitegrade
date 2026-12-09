@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>SEO dashboard</title>
+<script>if(!matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.remove('dark')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+<main style="padding-top:28px"><div class="wrap" style="max-width:980px">
+  <header class="row" style="justify-content:space-between;margin-bottom:22px"><div><h1 id="who">SEO dashboard</h1><p class="muted" id="sub" style="margin:4px 0 0"></p></div><div class="brand"><img id="logo" alt="" hidden><span id="brand"></span></div></header>
+  <div id="out"><div class="state"><div class="spin"></div>Loading…</div></div>
+  <p class="small muted foot" id="foot" style="margin-top:22px"></p>
+</div></main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const col = s => (s >= 80 ? 'var(--ok)' : s >= 55 ? 'var(--warn)' : 'var(--bad)');
+const spark = v => { if (!v || v.length < 2) return ''; const W = 110, H = 26, x = i => 4 + (i / (v.length - 1)) * (W - 10), y = n => 3 + ((100 - n) / 100) * (H - 6); return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scores: ${v.join(', ')}"><polyline points="${v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ')}" fill="none" stroke="var(--mute)" stroke-width="1.5"/><circle cx="${x(v.length - 1)}" cy="${y(v[v.length - 1])}" r="3" fill="var(--data)"/></svg>`; };
+const day = iso => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+(async () => {
+  const token = location.pathname.split('/').pop();
+  try {
+    const res = await fetch('/api/share?token=' + encodeURIComponent(token)); const d = await res.json(); if (!res.ok || d.error) throw new Error(d.error || 'This dashboard could not be loaded.');
+    document.documentElement.style.setProperty('--brand', d.brand.accent); document.title = `SEO dashboard — ${d.client}`;
+    $('#who').textContent = d.client; $('#sub').textContent = 'Search performance dashboard'; $('#brand').textContent = d.brand.name; if (d.brand.logo) { $('#logo').src = d.brand.logo; $('#logo').hidden = false; }
+    $('#foot').textContent = [d.brand.footer || `Prepared by ${d.brand.name}.`, d.brand.contact].filter(Boolean).join(' ');
+    const scored = d.pages.filter(p => p.score != null); const avg = scored.length ? Math.round(scored.reduce((a, p) => a + p.score, 0) / scored.length) : null;
+    const sev = { error: 'Error', warning: 'Warning', notice: 'Notice' };
+    $('#out').innerHTML = `<div class="tiles" style="margin-bottom:18px"><div class="tile"><b style="color:${avg == null ? 'inherit' : col(avg)}">${avg ?? '–'}</b><span>Average page score out of 100</span></div><div class="tile"><b>${d.pages.length}</b><span>${d.pages.length === 1 ? 'Page' : 'Pages'} tracked</span></div>${d.crawl ? `<div class="tile"><b>${d.crawl.score}</b><span>Site health, ${d.crawl.pages} pages crawled</span></div><div class="tile"><b>${d.crawl.totals.errors}</b><span>Site errors to fix</span></div>` : ''}</div>
+      <div class="panel scroll" style="margin-bottom:22px"><table><thead><tr><th>Page</th><th class="n">Score</th><th class="n">Change</th><th>Trend</th><th>Last checked</th><th></th></tr></thead><tbody>${d.pages.map(p => p.score == null ? `<tr><td class="u">${esc(p.url)}</td><td colspan="5" class="muted">Not scanned yet</td></tr>` : `<tr><td class="u">${esc(p.url.replace(/^https?:\/\//, ''))}${p.fails?.length ? `<div class="small muted">To fix: ${esc(p.fails.slice(0, 4).join(', '))}${p.fails.length > 4 ? ` and ${p.fails.length - 4} more` : ''}</div>` : ''}</td><td class="n"><b>${p.score}</b> ${esc(p.grade)}</td><td class="n">${p.change == null ? '–' : (p.change > 0 ? '+' : '') + p.change}</td><td>${spark(p.trend)}</td><td class="nowrap">${esc(day(p.at))}</td><td class="n"><a class="btn" data-variant="outline" data-size="sm" href="/?url=${encodeURIComponent(p.url)}" target="_blank" rel="noopener">Full report</a>${d.pdf ? ` <a class="btn" data-variant="outline" data-size="sm" href="/api/report.pdf?url=${encodeURIComponent(p.url)}">PDF</a>` : ''}</td></tr>`).join('')}</tbody></table></div>
+      ${d.crawl ? `<div class="sec-h"><h2>Site-wide issues</h2><span class="small muted">Crawled ${esc(day(d.crawl.at))}</span></div><div class="panel">${d.crawl.top.map(i => `<div class="fix"><span class="pill ${esc(i.severity)}">${sev[i.severity] || ''}</span><div><b>${esc(i.title)}</b> <span class="tag">${i.count} ${i.count === 1 ? 'URL' : 'URLs'}</span></div></div>`).join('') || '<div class="pad muted">No issues found.</div>'}</div>` : ''}`;
+  } catch (e) { $('#out').innerHTML = `<div class="panel err"><p style="margin:0">${esc(e.message)}</p></div>`; }
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "sitegrade-ui",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ui.src.css -o ../public/ui.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4",
+    "@tailwindcss/cli": "^4",
+    "basecoat-css": "^1.4.5"
+  }
+}

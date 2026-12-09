@@ -1,0 +1,29 @@
+# SiteGrade with headless Chrome: rendered audits and crawls, real PDF reports, screenshots,
+# the accessibility audit and local Lighthouse. About 1.5 GB.
+#
+#   docker build -f Dockerfile.chrome -t sitegrade:chrome .
+FROM node:22-bookworm-slim
+WORKDIR /app
+
+# Chrome's own sandbox needs kernel features Docker blocks by default, so it is switched off here
+# (CHROME_NO_SANDBOX=1). The container is then the only barrier between a hostile page and the
+# host: keep it unprivileged (it runs as the "node" user) and do not mount anything sensitive.
+ENV NODE_ENV=production PORT=3000 DATA_DIR=/app/data LOCAL_ADMIN=0 \
+    PLAYWRIGHT_BROWSERS_PATH=/ms-playwright CHROME_NO_SANDBOX=1
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev \
+ && npm install --no-save playwright lighthouse chrome-launcher \
+ && npx playwright install --with-deps chromium \
+ && npm cache clean --force \
+ && rm -rf /var/lib/apt/lists/* \
+ && chmod -R a+rX /ms-playwright
+COPY --chown=node:node . .
+RUN mkdir -p /app/data && chown node:node /app/data
+
+VOLUME /app/data
+EXPOSE 3000
+USER node
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s \
+  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "server.js"]
