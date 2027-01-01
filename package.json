@@ -32,7 +32,7 @@
   "dependencies": {
     "axe-core": "^4.14.1",
     "cheerio": "^1.0.0",
-    "nodemailer": "^10.6.5"
+    "nodemailer": "^11.4.1"
   },
   "engines": {
     "node": ">=20"
